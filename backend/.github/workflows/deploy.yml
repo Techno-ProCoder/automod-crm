@@ -1,0 +1,40 @@
+name: Push Backend to Hugging Face
+
+on:
+  push:
+    paths:
+      - '*'  # Only trigger when backend folder changes
+    branches:
+      - main
+  workflow_dispatch:  # Allows manual triggering
+
+jobs:
+  push-to-hf:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Setup Git
+        run: |
+          git config --global user.name "GitHub Actions"
+          git config --global user.email "actions@github.com"
+
+      - name: Push Backend Folder to Hugging Face
+        run: |
+          
+          rm -rf .git/  # Remove any existing Git history
+          git init
+          git checkout -b main  # Create main branch
+          git remote add origin https://huggingface.co/spaces/theSnay/car-crm-backends
+          
+          # Configure Git to use credentials
+          git config credential.helper store
+          echo "https://theSnay:${{ secrets.HF_TOKEN }}@huggingface.co" > ~/.git-credentials
+
+          git add .
+          git commit -m "Updated backend"
+          git push origin main --force  # Force push backend only
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}

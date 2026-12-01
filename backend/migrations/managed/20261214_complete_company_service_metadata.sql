@@ -1,0 +1,5 @@
+ALTER TABLE public.locations
+  ADD COLUMN IF NOT EXISTS country VARCHAR(100);
+
+ALTER TABLE public.services
+  ADD COLUMN IF NOT EXISTS image_required BOOLEAN NOT NULL DEFAULT FALSE;

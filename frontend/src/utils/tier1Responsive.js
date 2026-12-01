@@ -1,0 +1,30 @@
+/** Shared CSS class names for CRM mobile-friendly layout (rules in index.css). */
+
+export const TIER1_PAGE_INNER = "tier1-page-inner";
+export const TIER1_TABLE_SCROLL = "tier1-table-scroll-wrap";
+export const TIER1_STATS_GRID = "tier1-stats-grid-fluid";
+export const TIER1_PAGE_HEADER = "page-header-row";
+export const TIER1_PAGE_ACTIONS = "tier1-page-header-actions";
+export const TIER1_FILTER_ACTIONS = "tier1-filter-actions";
+export const TIER1_SECTION_INSET = "crm-job-section-inset";
+export const TIER1_SEARCH_FIELD = "tier1-search-field";
+export const TIER1_TABS_SCROLL = "tier1-tabs-scroll";
+export const TIER1_TWO_COL_GRID = "crm-two-col-grid";
+export const CRM_DETAIL_SPLIT = "crm-detail-split-lg";
+export const CRM_DETAIL_SPLIT_LEFT = "crm-detail-split-lg-left";
+export const CRM_MYJOBS_CURRENT_PANEL = "crm-myjobs-current-panel";
+export const CRM_MYJOBS_TIMELINE_PANEL = "crm-myjobs-timeline-panel";
+export const CRM_MYJOBS_TIMELINE_SCROLL = "crm-myjobs-timeline-scroll";
+export const CRM_MYJOBS_TIMELINE_HEADER = "crm-myjobs-timeline-header";
+export const CRM_MYJOBS_TIMELINE_HEADER_BADGES = "crm-myjobs-timeline-header-badges";
+export const CRM_JOB_STEP_CARD = "crm-job-step-card";
+export const CRM_JOB_STEP_ROW = "crm-job-step-row";
+export const CRM_JOB_STEP_MAIN = "crm-job-step-main";
+export const CRM_JOB_STEP_HEADER = "crm-job-step-header";
+export const CRM_JOB_STEP_TITLE = "crm-job-step-title";
+export const CRM_JOB_STEP_ACTIONS = "crm-job-step-actions";
+export const CRM_JOB_SERVICE_HEADER = "crm-job-service-header";
+export const CRM_JOB_SERVICE_HEADER_ACTIONS = "crm-job-service-header-actions";
+export const CRM_JOB_BULK_CONTROLS = "crm-job-bulk-controls";
+export const CRM_JOB_PHASE_BLOCK = "crm-job-phase-block";
+export const TIER1_CARD_GRID = "tier1-card-grid";

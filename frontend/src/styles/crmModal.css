@@ -1,0 +1,518 @@
+/* Unified CRM modal header & footer — light orange header, centered title, X close top-right */
+
+:root {
+  --crm-modal-header-bg: #fff3e6;
+  --crm-modal-header-border: rgba(255, 122, 0, 0.2);
+  --crm-modal-header-text: #1a1a1a;
+  --crm-modal-footer-bg: #fafafa;
+  --crm-modal-footer-border: #e8e8e8;
+}
+
+/* ---- Headers ---- */
+.crm-modal-header,
+.tier0-modal-header,
+.t6-modal-header,
+.modal-header,
+.sku-form-modal-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 56px;
+  padding: 14px 48px;
+  background: var(--crm-modal-header-bg) !important;
+  border-bottom: 1px solid var(--crm-modal-header-border) !important;
+  box-sizing: border-box;
+}
+
+.tier0-modal-header::after {
+  display: none !important;
+}
+
+.crm-modal-header-center,
+.tier0-modal-header > .tier0-modal-title,
+.tier0-modal-header > div:not(.tier0-modal-close):first-child,
+.t6-modal-header > div:first-child,
+.modal-header > div:first-child,
+.sku-form-modal-header > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.customers-modal-header {
+  justify-content: center;
+  width: 100%;
+}
+
+.crm-modal-header h2,
+.crm-modal-header-center h2,
+.tier0-modal-header .tier0-modal-title,
+.t6-modal-header h2,
+.modal-header h2,
+.sku-form-modal-header h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--crm-modal-header-text) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  letter-spacing: normal;
+}
+
+.crm-modal-header-subtitle,
+.tier0-modal-header p,
+.t6-modal-header p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #6b7280;
+  text-align: center;
+}
+
+.crm-modal-header-icon,
+.crm-modal-header-center svg,
+.customers-modal-header-icon svg {
+  flex-shrink: 0;
+  color: var(--crm-modal-header-text);
+}
+
+.customers-modal-header-icon {
+  background: linear-gradient(135deg, #ff7a00 0%, #ff9a40 100%) !important;
+}
+
+/* Close button — top-right */
+.crm-modal-close,
+.tier0-modal-close,
+.t6-modal-close {
+  position: absolute !important;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #667085;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s, color 0.15s;
+  z-index: 1;
+}
+
+.crm-modal-close:hover:not(:disabled),
+.tier0-modal-close:hover:not(:disabled),
+.t6-modal-close:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.06);
+  color: #1a1a1a;
+  transform: translateY(-50%) !important;
+}
+
+.crm-modal-close:disabled,
+.tier0-modal-close:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.crm-modal-back-btn {
+  display: none !important;
+}
+
+/* Modal shell — header flush to top (no outer padding on card) */
+.crm-modal-panel > .crm-modal-header:first-child {
+  border-radius: 8px 8px 0 0;
+}
+
+.crm-modal-panel {
+  background: #fff;
+  border-radius: 8px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: 90vh;
+  box-sizing: border-box;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.crm-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.crm-modal-body-pad {
+  padding: 20px 24px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+/* Read-only / details modals — plain white header, title left, X top-right */
+.crm-modal-header-plain {
+  background: #fff !important;
+  border-bottom: 1px solid #e5e5e5 !important;
+  justify-content: flex-start !important;
+  padding: 14px 48px 14px 20px !important;
+}
+
+.crm-modal-header-plain .crm-modal-header-center {
+  justify-content: flex-start !important;
+  text-align: left !important;
+}
+
+.crm-modal-header-plain h2 {
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+
+/* Standard footer action buttons — equal size */
+.crm-modal-btn {
+  min-width: 130px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.crm-modal-btn-cancel {
+  background: #fff;
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+
+.crm-modal-btn-primary {
+  background: #ff7a00;
+  color: #fff;
+  border: none;
+}
+
+.crm-modal-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Job details — back arrow top-left (this modal only); body scrolls, header stays put */
+.crm-job-details-back-btn {
+  border: none;
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px;
+  cursor: pointer;
+  color: #4b5563;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.crm-job-details-back-btn:hover {
+  background: #f3f4f6;
+  color: #1a1a1a;
+}
+
+.crm-job-details-header .crm-modal-close {
+  display: none !important;
+}
+
+.crm-job-details-header-actions {
+  padding-right: 0;
+  margin-right: 0;
+}
+
+.crm-job-details-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ---- Footers ---- */
+.crm-modal-footer,
+.tier0-modal-footer,
+.t6-modal-footer,
+.modal-footer,
+.sku-form-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center !important;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
+  padding: 14px 20px;
+  border-top: 1px solid var(--crm-modal-footer-border);
+  background: var(--crm-modal-footer-bg);
+  box-sizing: border-box;
+}
+
+/* Confirmation modal layout */
+.crm-confirmation-modal {
+  background: #fff;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 400px;
+  margin: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.crm-confirmation-modal-body {
+  padding: 20px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.crm-confirmation-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.crm-confirmation-modal-actions button {
+  min-width: 120px;
+}
+
+@media (max-width: 768px) {
+  .crm-modal-header,
+  .tier0-modal-header,
+  .t6-modal-header,
+  .modal-header,
+  .sku-form-modal-header {
+    padding: 12px 44px;
+    min-height: 52px;
+  }
+
+  .crm-modal-header h2,
+  .tier0-modal-header .tier0-modal-title,
+  .t6-modal-header h2 {
+    font-size: clamp(15px, 4.5vw, 16px);
+  }
+
+  .crm-confirmation-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .crm-confirmation-modal-actions button {
+    width: 100%;
+  }
+}
+
+/* Attendance review / edit modals */
+.attendance-review-info {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  color: #374151;
+}
+
+.attendance-review-info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.4;
+}
+
+.attendance-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-top: 1px solid var(--crm-modal-footer-border);
+  background: var(--crm-modal-footer-bg);
+  box-sizing: border-box;
+}
+
+.attendance-modal-btn {
+  min-width: unset;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid transparent;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.attendance-modal-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.attendance-modal-btn-neutral {
+  background: #fff;
+  color: #374151;
+  border-color: #d1d5db;
+}
+
+.attendance-modal-btn-neutral:hover:not(:disabled) {
+  background: #f9fafb;
+}
+
+.attendance-modal-btn-primary {
+  background: #ff7a00;
+  color: #fff;
+  border-color: #ff7a00;
+}
+
+.attendance-modal-btn-primary:hover:not(:disabled) {
+  background: #e06d00;
+  border-color: #e06d00;
+}
+
+.attendance-modal-btn-danger {
+  background: #dc2626;
+  color: #fff;
+  border-color: #dc2626;
+}
+
+.attendance-modal-btn-danger:hover:not(:disabled) {
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+
+.attendance-modal-btn-danger-outline {
+  background: #fff;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.attendance-modal-btn-danger-outline:hover:not(:disabled) {
+  background: #fef2f2;
+}
+
+.attendance-modal-btn-success {
+  background: #16a34a;
+  color: #fff;
+  border-color: #16a34a;
+}
+
+.attendance-modal-btn-success:hover:not(:disabled) {
+  background: #15803d;
+  border-color: #15803d;
+}
+
+.attendance-modal-empty {
+  text-align: center;
+  padding: 28px 16px;
+  color: #9ca3af;
+  font-size: 13px;
+  background: #f9fafb;
+  border: 1px dashed #e5e7eb;
+  border-radius: 8px;
+}
+
+.attendance-review-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-top: 1px solid var(--crm-modal-footer-border);
+  background: var(--crm-modal-footer-bg);
+  box-sizing: border-box;
+}
+
+.attendance-review-footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.attendance-review-btn-danger {
+  background: #dc2626;
+  color: #fff;
+  border: 1px solid #dc2626;
+}
+
+.attendance-review-btn-danger:disabled {
+  background: #fca5a5;
+  border-color: #fca5a5;
+  color: #fff;
+}
+
+.attendance-review-btn-danger-outline {
+  background: #fff;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.attendance-review-btn-danger-outline:hover:not(:disabled) {
+  background: #fef2f2;
+}
+
+.attendance-review-btn-success {
+  background: #16a34a;
+  color: #fff;
+  border: 1px solid #16a34a;
+}
+
+.attendance-review-btn-success:hover:not(:disabled) {
+  background: #15803d;
+  border-color: #15803d;
+}
+
+@media (max-width: 520px) {
+  .attendance-modal-footer,
+  .attendance-review-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .attendance-review-footer-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .attendance-modal-footer .attendance-modal-btn,
+  .attendance-review-footer .attendance-modal-btn {
+    width: 100%;
+  }
+}

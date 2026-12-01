@@ -1,0 +1,14 @@
+-- Meta integration: no new tables or columns required.
+-- Credentials live in public.integration_credentials with integration_type = 'meta'.
+-- The JSON stored in credentials_encrypted (AES-256-CBC) may include:
+--   app_id, app_secret, user_access_token, access_token, user_id,
+--   ad_account_id, page_id, page_access_token, pixel_id, verify_token
+--
+-- Encryption uses INTEGRATION_ENCRYPTION_KEY (32 chars) or a key derived from JWT_SECRET
+-- (see integrationSettingsController.js and integration_credentials.encryption_iv).
+--
+-- Optional: backfill is not needed; save credentials again from Integration Settings to add new fields.
+--
+-- Webhook URL to register in Meta (replace host and company UUID):
+--   https://<your-api-host>/meta/webhook?company_id=<company_uuid>
+-- Verify token must match the value saved as verify_token for that company's Meta integration.

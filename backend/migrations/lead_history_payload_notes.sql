@@ -1,0 +1,6 @@
+-- Notes: Assignment and field-edit audit use existing public.lead_history.payload (JSONB).
+-- No new columns required. Application sets:
+--   payload.visibility = 'tier1_only'  — assignment rows; API hides these from tier 2/3.
+--   payload.visibility = 'all_tiers'   — field edit rows; visible to tier 1, 2, 3.
+-- Optional: index for analytics (usually not needed at small scale):
+-- CREATE INDEX IF NOT EXISTS idx_lead_history_lead_created ON public.lead_history (lead_id, created_at DESC);

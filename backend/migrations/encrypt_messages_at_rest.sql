@@ -1,0 +1,10 @@
+-- Message encryption at rest (AES-256-GCM)
+-- No schema change required: encrypted payloads are stored in message_text as crmenc:v1:...
+--
+-- Set on the backend server (required for production):
+--   MESSAGE_ENCRYPTION_KEY=<long-random-secret-at-least-32-chars>
+--
+-- Falls back to INTEGRATION_ENCRYPTION_KEY or JWT_SECRET if MESSAGE_ENCRYPTION_KEY is unset.
+--
+-- After deploying the backend change, run once to encrypt existing plain-text rows:
+--   node scripts/encryptExistingMessages.js
